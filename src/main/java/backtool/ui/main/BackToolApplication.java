@@ -7,9 +7,11 @@ import backtool.ui.pane.DeleteEmptyDirPane;
 import backtool.ui.pane.DirCompareByPathPane;
 import backtool.ui.pane.DirDuplicatePane;
 import backtool.ui.pane.DirCompareByMd5namePane;
+import backtool.ui.pane.DirSizePane;
 import backtool.ui.pane.DirVersionCheckPane;
 import backtool.ui.pane.DirVersionGenPane;
 import backtool.ui.pane.EnglishListeningPane;
+import backtool.ui.pane.EnvPane;
 import backtool.ui.pane.LocalConfigBackPane;
 import backtool.ui.pane.ScriptExecutorPane;
 import backtool.util.StringConst;
@@ -105,6 +107,10 @@ public class BackToolApplication extends Application {
                     e -> setCenterWithScrollPane(new AutoTranslatorPane()), true));
             m4.getItems().add(new MyMenuItem("英语听力格式转换",
                     e -> setCenterWithScrollPane(new EnglishListeningPane()), true));
+            m4.getItems().add(new MyMenuItem("环境变量",
+                    e -> setCenterWithScrollPane(new EnvPane()), true));
+            m4.getItems().add(new MyMenuItem("目录大小监控",
+                    e -> setCenterWithScrollPane(new DirSizePane()), true));
             this.getMenus().add(m4);
 
             // 5 系统
