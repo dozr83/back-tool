@@ -2,6 +2,7 @@ package backtool.ui.main;
 
 import backtool.AppConfig;
 import backtool.ui.pane.AutoTranslatorPane;
+import backtool.ui.pane.FnotePane;
 import backtool.ui.pane.DeleteBuildPane;
 import backtool.ui.pane.DeleteEmptyDirPane;
 import backtool.ui.pane.DirCompareByPathPane;
@@ -47,7 +48,7 @@ public class BackToolApplication extends Application {
         VBox leftBar = buildToolBar(topMenuBar);
         rootPane.setTop(topMenuBar);
         rootPane.setLeft(leftBar);
-        this.setCenterWithScrollPane(new DirVersionCheckPane());
+        this.setCenterWithScrollPane(new FnotePane());
         rootPane.setPadding(new Insets(0, 0, 0, 5));
         Scene scene = new Scene(rootPane, FxKit.width, FxKit.height);
         var stylesheet = BackToolApplication.class.getResource("/app.css");
@@ -160,6 +161,12 @@ public class BackToolApplication extends Application {
         VBox leftBar = new VBox();
         leftBar.setSpacing(10);
         leftBar.setPadding(new Insets(20, 5, 5, 5));
+        // Fnote 服务按钮放第一位（不走菜单）
+        FxKit.FButton fnoteBtn = new FxKit.FButton("Fnote 服务",
+                e -> setCenterWithScrollPane(new FnotePane()));
+        fnoteBtn.setMaxWidth(Double.MAX_VALUE);
+        fnoteBtn.setMinHeight(36);
+        leftBar.getChildren().add(fnoteBtn);
         pbMenuBar.getMenus().forEach(menu -> {
             menu.getItems().forEach(menuItem -> {
                 if (menuItem instanceof PbMenuBar.MyMenuItem) {

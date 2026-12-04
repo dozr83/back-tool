@@ -46,6 +46,30 @@ mkdir -p "$STAGE_DIR" "$OUT_DIR"
 cp "$JAR" "$STAGE_DIR/"
 cp -R target/lib "$STAGE_DIR/lib"
 
+# ---- 内嵌 fnote：瘦 jar + 全部依赖，供 FnotePane 用 URLClassLoader 加载 ----
+FNOTE_SRC="${FNOTE_SRC:-$(cd "$(dirname "$0")" && pwd)/../fnote-all/fnote-web}"
+FNOTE_TARGET="$FNOTE_SRC/target"
+# 先打包 fnote-web：生成瘦 jar(.original) 与 deps/
+if [ "${SKIP_FNOTE_BUILD:-0}" != "1" ]; then
+  echo "[back-tool] 打包 fnote-web ($FNOTE_SRC)"
+  (cd "$FNOTE_SRC" \
+    && JAVA_HOME="$JDK17" mvn -q package -DskipTests \
+    && JAVA_HOME="$JDK17" mvn -q dependency:copy-dependencies -DoutputDirectory=target/deps -DincludeScope=runtime)
+fi
+FNOTE_STAGE="$STAGE_DIR/fnote"
+mkdir -p "$FNOTE_STAGE/deps"
+THIN_JAR="$(ls "$FNOTE_TARGET"/fnote-web-*.jar.original 2>/dev/null | head -1 || true)"
+if [ -n "$THIN_JAR" ] && [ -f "$THIN_JAR" ]; then
+  cp "$THIN_JAR" "$FNOTE_STAGE/fnote-web.jar"
+  if [ -d "$FNOTE_TARGET/deps" ]; then
+    cp "$FNOTE_TARGET"/deps/*.jar "$FNOTE_STAGE/deps/" 2>/dev/null || true
+  fi
+  echo "[back-tool] 内嵌 fnote：$(basename "$THIN_JAR") + $(ls "$FNOTE_STAGE"/deps/*.jar 2>/dev/null | wc -l | tr -d ' ') 个依赖"
+else
+  echo "[back-tool] 未找到 fnote 瘦 jar ($FNOTE_TARGET), app 内将不含 fnote" >&2
+  rm -rf "$FNOTE_STAGE"
+fi
+
 "$JDK17/bin/jpackage" \
   --type app-image \
   --name "$APP_NAME" \
@@ -63,5 +87,12 @@ fi
 
 # jpackage 可能写成字符串 true，macOS 只认布尔值，否则 Retina 下会发虚
 /usr/bin/plutil -replace NSHighResolutionCapable -bool true "$APP/Contents/Info.plist"
+
+# 部署到 /Applications：先 kill 老进程，再替换
+DEPLOY_TARGET="/Applications/$APP_NAME.app"
+pkill -f "$APP_NAME.app/Contents/MacOS" 2>/dev/null && sleep 1 || true
+rm -rf "$DEPLOY_TARGET"
+cp -R "$APP" "$DEPLOY_TARGET"
+echo "[back-tool] 已部署：${DEPLOY_TARGET}（$(du -sh "$DEPLOY_TARGET" | awk '{print $1}')）"
 
 echo "[back-tool] 产物：${APP}（$(du -sh "$APP" | awk '{print $1}')）"
