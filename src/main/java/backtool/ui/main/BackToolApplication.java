@@ -48,6 +48,10 @@ public class BackToolApplication extends Application {
         this.setCenterWithScrollPane(new DirVersionCheckPane());
         rootPane.setPadding(new Insets(0, 0, 0, 5));
         Scene scene = new Scene(rootPane, FxKit.width, FxKit.height);
+        var stylesheet = BackToolApplication.class.getResource("/app.css");
+        if (stylesheet != null) {
+            scene.getStylesheets().add(stylesheet.toExternalForm());
+        }
         primaryStage.setMaximized(false);
         primaryStage.setTitle("文件备份小助手" + AppConfig.version);
         primaryStage.setScene(scene);
