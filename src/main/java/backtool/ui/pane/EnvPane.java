@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -81,7 +82,7 @@ public class EnvPane extends FxKit.FGridPane {
 
         Label tip = new Label("说明：修改 shell 配置文件只影响新开的终端；"
                 + "launchctl 值影响 GUI 应用（需重新登录后对全部 GUI 生效）。");
-        tip.setStyle("-fx-text-fill: #888888; -fx-font-size: 12px;");
+        tip.setStyle("-fx-text-fill: #888888;");
         tip.setWrapText(true);
 
         addMergeRow(table, 2);
@@ -187,6 +188,7 @@ public class EnvPane extends FxKit.FGridPane {
             }
 
             Dialog<ButtonType> dialog = new Dialog<>();
+            applyAppStyle(dialog.getDialogPane());
             dialog.setTitle("编辑 " + loc.name);
             ButtonType save = new ButtonType("保存", ButtonBar.ButtonData.OK_DONE);
             dialog.getDialogPane().getButtonTypes().addAll(ButtonType.CANCEL, save);
@@ -207,6 +209,7 @@ public class EnvPane extends FxKit.FGridPane {
         } else if ("launchctl".equals(loc.kind)) {
             String current = "（未设置）".equals(loc.current) ? "" : loc.current;
             TextInputDialog dialog = new TextInputDialog(current);
+            applyAppStyle(dialog.getDialogPane());
             dialog.setTitle("launchctl JAVA_HOME");
             dialog.setHeaderText("新的 JAVA_HOME 值（留空 = 清除）：");
             Optional<String> answer = dialog.showAndWait();
@@ -229,9 +232,17 @@ public class EnvPane extends FxKit.FGridPane {
 
     private static void warn(String message) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
+        applyAppStyle(alert.getDialogPane());
         alert.setTitle("提示");
         alert.setHeaderText(message);
         alert.showAndWait();
+    }
+
+    private static void applyAppStyle(DialogPane pane) {
+        var stylesheet = EnvPane.class.getResource("/app.css");
+        if (stylesheet != null) {
+            pane.getStylesheets().add(stylesheet.toExternalForm());
+        }
     }
 
     private static CommandResult run(String... command) {
