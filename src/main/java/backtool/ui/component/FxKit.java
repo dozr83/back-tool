@@ -16,7 +16,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
 import javafx.stage.Screen;
@@ -339,7 +338,6 @@ public class FxKit {
 
         public FButton(String text, FButtonConsumer<ActionEvent> consumer) {
             super(text);
-            this.setFont(Font.font(16));
             this.setOnAction(event -> {
                 try {
                     consumer.accept(event);
@@ -352,7 +350,6 @@ public class FxKit {
 
         public FButton(String text) {
             super(text);
-            this.setFont(Font.font(16));
         }
     }
 

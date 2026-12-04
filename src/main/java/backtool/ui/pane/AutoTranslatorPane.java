@@ -8,7 +8,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
 
 import java.awt.*;
 import java.awt.datatransfer.Clipboard;
@@ -70,8 +69,9 @@ public class AutoTranslatorPane extends BorderPane {
         // 中间状态区
         VBox statusBox = new VBox(10);
         statusLabel = new Label("✅ 翻译工具已就绪，点击「开始监听」启用");
-        statusLabel.setFont(Font.font(14));
-        statusLabel.setStyle("-fx-text-fill: #333;");
+        statusLabel.setStyle(
+            "-fx-font-family: \"Hiragino Sans GB\"; "
+            + "-fx-font-size: 14px; -fx-text-fill: #333;");
         statusBox.getChildren().add(statusLabel);
         setCenter(statusBox);
     }
