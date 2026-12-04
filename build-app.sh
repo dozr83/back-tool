@@ -47,7 +47,7 @@ cp "$JAR" "$STAGE_DIR/"
 cp -R target/lib "$STAGE_DIR/lib"
 
 # ---- 内嵌 fnote：瘦 jar + 全部依赖，供 FnotePane 用 URLClassLoader 加载 ----
-FNOTE_SRC="${FNOTE_SRC:-$(cd "$(dirname "$0")" && pwd)/../fnote-all/fnote-web}"
+FNOTE_SRC="${FNOTE_SRC:-$(cd "$(dirname "$0")" && pwd)/../fnote}"
 FNOTE_TARGET="$FNOTE_SRC/target"
 # 先打包 fnote-web：生成瘦 jar(.original) 与 deps/
 if [ "${SKIP_FNOTE_BUILD:-0}" != "1" ]; then
