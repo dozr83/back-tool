@@ -82,7 +82,7 @@ public class EnvPane extends FxKit.FGridPane {
 
         Label tip = new Label("说明：修改 shell 配置文件只影响新开的终端；"
                 + "launchctl 值影响 GUI 应用（需重新登录后对全部 GUI 生效）。");
-        tip.setStyle("-fx-text-fill: #888888;");
+        tip.getStyleClass().add("hint-label");
         tip.setWrapText(true);
 
         addMergeRow(table, 2);

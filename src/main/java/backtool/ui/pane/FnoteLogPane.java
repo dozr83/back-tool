@@ -32,7 +32,7 @@ public class FnoteLogPane extends BorderPane {
         setPadding(new Insets(10));
 
         logArea.setEditable(false);
-        logArea.setStyle("-fx-font-family: Menlo; -fx-font-size: 12px;");
+        logArea.getStyleClass().add("log-area");
         setCenter(logArea);
 
         Button clearBtn = new Button("清空日志");

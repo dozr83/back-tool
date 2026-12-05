@@ -1,5 +1,31 @@
 .root {
+    -app-text: #333333;
+    -app-muted: #888888;
+
     -fx-font-family: "Hiragino Sans GB";
     -fx-font-size: 16px;
     -fx-font-weight: bold;
+}
+
+.menu-bar {
+    -fx-font-size: 20px;
+}
+
+.hint-label {
+    -fx-text-fill: -app-muted;
+}
+
+.status-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: -app-text;
+}
+
+.log-area {
+    -fx-font-family: Menlo;
+    -fx-font-size: 12px;
+}
+
+.script-log {
+    -fx-font-family: Menlo;
+    -fx-font-size: 13px;
 }

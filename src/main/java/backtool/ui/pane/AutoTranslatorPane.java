@@ -69,9 +69,7 @@ public class AutoTranslatorPane extends BorderPane {
         // 中间状态区
         VBox statusBox = new VBox(10);
         statusLabel = new Label("✅ 翻译工具已就绪，点击「开始监听」启用");
-        statusLabel.setStyle(
-            "-fx-font-family: \"Hiragino Sans GB\"; "
-            + "-fx-font-size: 14px; -fx-text-fill: #333;");
+        statusLabel.getStyleClass().add("status-label");
         statusBox.getChildren().add(statusLabel);
         setCenter(statusBox);
     }

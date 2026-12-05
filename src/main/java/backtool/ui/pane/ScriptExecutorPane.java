@@ -67,7 +67,7 @@ public class ScriptExecutorPane extends BorderPane {
         // ========== 底部：日志输出区域 ==========
         outputArea = new FxKit.LogTextArea();
         outputArea.setEditable(false);
-        outputArea.setStyle("-fx-font-family: Menlo; -fx-font-size: 13px;");
+        outputArea.getStyleClass().add("script-log");
         setCenter(outputArea);
     }
 

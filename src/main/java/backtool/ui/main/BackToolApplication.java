@@ -42,9 +42,10 @@ public class BackToolApplication extends Application {
     @Override
     public void start(Stage primaryStage) {
         rootPane = new BorderPane();
-        rootPane.setStyle("-fx-font-family: \"Hiragino Sans GB\"; -fx-font-size: 16px;");
 
         PbMenuBar topMenuBar = new PbMenuBar();
+        // Hand the menu over to the macOS system menu bar.
+        topMenuBar.setUseSystemMenuBar(true);
         VBox leftBar = buildToolBar(topMenuBar);
         rootPane.setTop(topMenuBar);
         rootPane.setLeft(leftBar);
@@ -73,8 +74,6 @@ public class BackToolApplication extends Application {
     protected class PbMenuBar extends MenuBar {
 
         public PbMenuBar() {
-            this.setStyle("-fx-font-family: \"Hiragino Sans GB\"; -fx-font-size: 20px;");
-
             // 2 文件对比
             Menu m2 = new Menu("文件对比");
             m2.getItems().add(new MyMenuItem("计算MD5资产清单",
