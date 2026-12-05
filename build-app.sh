@@ -46,6 +46,23 @@ mkdir -p "$STAGE_DIR" "$OUT_DIR"
 cp "$JAR" "$STAGE_DIR/"
 cp -R target/lib "$STAGE_DIR/lib"
 
+# ---- AppleTrans dylib: download the pinned release asset ----
+# No local paths and no Swift toolchain needed: fetch the prebuilt
+# dylib from the pl-apple-trans GitHub release (macOS-only; the jar
+# never touches it on other platforms). Bump PL_TRANS_VERSION when
+# the library publishes a new release.
+PL_TRANS_VERSION="v0.1.0"
+PL_TRANS_URL="https://github.com/dozr83/pl-apple-trans/releases/download/${PL_TRANS_VERSION}/libAppleTrans-arm64.dylib"
+if [ "$(uname)" = "Darwin" ]; then
+  mkdir -p "$STAGE_DIR/bin"
+  if curl -fsSL --connect-timeout 10 "$PL_TRANS_URL" -o "$STAGE_DIR/bin/libAppleTrans.dylib"; then
+    chmod +x "$STAGE_DIR/bin/libAppleTrans.dylib"
+    echo "[back-tool] AppleTrans dylib 已下载（${PL_TRANS_VERSION}）并打入 $STAGE_DIR/bin"
+  else
+    echo "[back-tool] 警告：dylib 下载失败（${PL_TRANS_URL}），苹果翻译引擎将不可用" >&2
+  fi
+fi
+
 # ---- 内嵌 fnote：瘦 jar + 全部依赖，供 FnotePane 用 URLClassLoader 加载 ----
 FNOTE_SRC="${FNOTE_SRC:-$(cd "$(dirname "$0")" && pwd)/../fnote}"
 FNOTE_TARGET="$FNOTE_SRC/target"
