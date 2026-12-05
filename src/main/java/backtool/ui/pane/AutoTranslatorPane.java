@@ -1,6 +1,7 @@
 package backtool.ui.pane;
 
 import backtool.service.ConfigStore;
+import backtool.util.OsUtil;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
@@ -139,7 +140,10 @@ public class AutoTranslatorPane extends BorderPane {
     private void translate(String text) {
         try {
             // 1. 系统原生朗读
-            Runtime.getRuntime().exec(new String[]{"say", text});
+            // Only macOS has the say command.
+            if (OsUtil.isMac()) {
+                Runtime.getRuntime().exec(new String[]{"say", text});
+            }
 
             // 2. 百度翻译
             String salt = String.valueOf(System.currentTimeMillis());
