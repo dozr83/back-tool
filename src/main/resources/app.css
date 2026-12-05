@@ -20,6 +20,17 @@
     -fx-text-fill: -app-text;
 }
 
+.timer-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.timer-time {
+    -fx-font-family: Menlo;
+    -fx-font-size: 56px;
+    -fx-font-weight: bold;
+}
+
 .sidebar-separator {
     -fx-padding: 6 0 6 0;
 }

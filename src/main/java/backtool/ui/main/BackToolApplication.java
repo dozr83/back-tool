@@ -15,6 +15,7 @@ import backtool.ui.pane.EnglishListeningPane;
 import backtool.ui.pane.EnvPane;
 import backtool.ui.pane.LocalConfigBackPane;
 import backtool.ui.pane.ScriptExecutorPane;
+import backtool.ui.pane.TimerPane;
 import backtool.util.StringConst;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -78,6 +79,8 @@ public class BackToolApplication extends Application {
             Menu m0 = new Menu("常用");
             m0.getItems().add(new MyMenuItem("Fnote 服务",
                     e -> setCenterWithScrollPane(new FnotePane()), true));
+            m0.getItems().add(new MyMenuItem("60分钟工作",
+                    e -> TimerPane.startDefault(), true));
             this.getMenus().add(m0);
 
             // 2 文件对比
