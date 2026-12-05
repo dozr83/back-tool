@@ -31,6 +31,78 @@
     -fx-font-weight: bold;
 }
 
+.knowledge-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.knowledge-hint {
+    -fx-font-size: 14px;
+}
+
+.knowledge-group-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.knowledge-group-order {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.knowledge-count {
+    -fx-font-size: 14px;
+}
+
+.knowledge-card {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #b0b0b0;
+    -fx-border-radius: 6;
+    -fx-padding: 12;
+}
+
+.knowledge-card:hover {
+    -fx-border-color: #007aff;
+}
+
+.knowledge-item-name {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.knowledge-type-tile {
+    -fx-background-color: #f7f7f7;
+    -fx-background-radius: 6;
+    -fx-border-color: #d0d0d0;
+    -fx-border-radius: 6;
+}
+
+.knowledge-icon-folder { -fx-fill: #f2b84b; }
+.knowledge-icon-md     { -fx-fill: #4a90d9; }
+.knowledge-icon-doc    { -fx-fill: #3b6ea5; }
+.knowledge-icon-xls    { -fx-fill: #2e7d32; }
+.knowledge-icon-pdf    { -fx-fill: #c0392b; }
+.knowledge-icon-ppt    { -fx-fill: #d24726; }
+.knowledge-icon-txt    { -fx-fill: #607d8b; }
+.knowledge-icon-draw   { -fx-fill: #e67e22; }
+.knowledge-icon-image  { -fx-fill: #8e44ad; }
+.knowledge-icon-zip    { -fx-fill: #795548; }
+.knowledge-icon-file   { -fx-fill: #7f8c8d; }
+
+.knowledge-meta {
+    -fx-font-size: 14px;
+}
+
+.knowledge-empty {
+    -fx-font-size: 14px;
+}
+
+.knowledge-scroll,
+.knowledge-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
 .sidebar-separator {
     -fx-padding: 6 0 6 0;
 }

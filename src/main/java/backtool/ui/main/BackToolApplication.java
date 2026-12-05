@@ -13,6 +13,7 @@ import backtool.ui.pane.DirVersionCheckPane;
 import backtool.ui.pane.DirVersionGenPane;
 import backtool.ui.pane.EnglishListeningPane;
 import backtool.ui.pane.EnvPane;
+import backtool.ui.pane.KnowledgePane;
 import backtool.ui.pane.LocalConfigBackPane;
 import backtool.ui.pane.ScriptExecutorPane;
 import backtool.ui.pane.TimerPane;
@@ -28,6 +29,9 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -81,6 +85,8 @@ public class BackToolApplication extends Application {
                     e -> setCenterWithScrollPane(new FnotePane()), true));
             m0.getItems().add(new MyMenuItem("60分钟工作",
                     e -> TimerPane.startDefault(), true));
+            m0.getItems().add(new MyMenuItem("知识卡片",
+                    e -> setCenter(new KnowledgePane()), true));
             this.getMenus().add(m0);
 
             // 2 文件对比
@@ -127,6 +133,7 @@ public class BackToolApplication extends Application {
             m5.getItems().add(new MyMenuItem("系统配置",
                     e -> setCenterWithScrollPane(new LocalConfigBackPane()), false));
             m5.getItems().add(new MyMenuItem("查看系统版本", e -> viewSystemInfo(), false));
+            m5.getItems().add(new MyMenuItem("开源许可", e -> showLicense(), false));
             m5.getItems().add(new SeparatorMenuItem());
             m5.getItems().add(new MyMenuItem("Exit", e -> Platform.exit(), false));
             this.getMenus().add(m5);
@@ -137,6 +144,39 @@ public class BackToolApplication extends Application {
             info.append("version:").append(AppConfig.version).append(StringConst.LF)
                     .append("author:dozr83").append(StringConst.LF);
             FxKit.alert(info.toString());
+        }
+
+        private void showLicense() {
+            TextArea text = new TextArea(
+                    "Bootstrap Icons (MIT)\n"
+                            + "Source: https://icons.getbootstrap.com/\n\n"
+                            + loadLicense("bootstrap-icons-LICENSE.txt")
+                            + "\n\nJackson (Apache License 2.0)\n"
+                            + "Source: https://github.com/FasterXML/jackson\n\n"
+                            + loadLicense("jackson-LICENSE.txt"));
+            text.setEditable(false);
+            text.setWrapText(true);
+            text.setPrefColumnCount(80);
+            text.setPrefRowCount(24);
+            Dialog<ButtonType> dialog = new Dialog<>();
+            dialog.setTitle("开源许可");
+            dialog.setHeaderText("第三方开源许可");
+            dialog.getDialogPane().setContent(text);
+            dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+            dialog.showAndWait();
+        }
+
+        private String loadLicense(String name) {
+            try (InputStream in = BackToolApplication.class
+                    .getResourceAsStream("/third-party/" + name)) {
+                if (in == null) {
+                    return name + " 缺失";
+                }
+                return new String(in.readAllBytes(),
+                        StandardCharsets.UTF_8);
+            } catch (IOException e) {
+                return "读取 " + name + " 失败: " + e.getMessage();
+            }
         }
 
 
