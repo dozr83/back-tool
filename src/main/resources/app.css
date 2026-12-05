@@ -20,6 +20,15 @@
     -fx-text-fill: -app-text;
 }
 
+.sidebar-separator {
+    -fx-padding: 6 0 6 0;
+}
+
+.sidebar-separator .line {
+    -fx-border-color: #007aff;
+    -fx-border-width: 1 0 0 0;
+}
+
 .log-area {
     -fx-font-family: Menlo;
     -fx-font-size: 12px;

@@ -74,6 +74,12 @@ public class BackToolApplication extends Application {
     protected class PbMenuBar extends MenuBar {
 
         public PbMenuBar() {
+            // 0 Common
+            Menu m0 = new Menu("常用");
+            m0.getItems().add(new MyMenuItem("Fnote 服务",
+                    e -> setCenterWithScrollPane(new FnotePane()), true));
+            this.getMenus().add(m0);
+
             // 2 文件对比
             Menu m2 = new Menu("文件对比");
             m2.getItems().add(new MyMenuItem("计算MD5资产清单",
@@ -160,25 +166,35 @@ public class BackToolApplication extends Application {
         VBox leftBar = new VBox();
         leftBar.setSpacing(10);
         leftBar.setPadding(new Insets(20, 5, 5, 5));
-        // Fnote 服务按钮放第一位（不走菜单）
-        FxKit.FButton fnoteBtn = new FxKit.FButton("Fnote 服务",
-                e -> setCenterWithScrollPane(new FnotePane()));
-        fnoteBtn.setMaxWidth(Double.MAX_VALUE);
-        fnoteBtn.setMinHeight(36);
-        leftBar.getChildren().add(fnoteBtn);
-        pbMenuBar.getMenus().forEach(menu -> {
-            menu.getItems().forEach(menuItem -> {
+        // Add separators between first-level menu groups.
+        boolean firstGroup = true;
+        for (Menu menu : pbMenuBar.getMenus()) {
+            boolean hasTools = menu.getItems().stream()
+                    .anyMatch(item -> item instanceof PbMenuBar.MyMenuItem
+                            && ((PbMenuBar.MyMenuItem) item).addToolBar);
+            if (!hasTools) {
+                continue;
+            }
+            if (!firstGroup) {
+                Separator separator = new Separator();
+                separator.getStyleClass().add("sidebar-separator");
+                leftBar.getChildren().add(separator);
+            }
+            firstGroup = false;
+            for (MenuItem menuItem : menu.getItems()) {
                 if (menuItem instanceof PbMenuBar.MyMenuItem) {
                     PbMenuBar.MyMenuItem myMenuItem = (PbMenuBar.MyMenuItem) menuItem;
                     if (myMenuItem.addToolBar) {
-                        FxKit.FButton button = new FxKit.FButton(myMenuItem.getText(), e -> myMenuItem.consumer.accept(e));
+                        FxKit.FButton button = new FxKit.FButton(
+                                myMenuItem.getText(),
+                                e -> myMenuItem.consumer.accept(e));
                         button.setMaxWidth(Double.MAX_VALUE);
                         button.setMinHeight(36);
                         leftBar.getChildren().add(button);
                     }
                 }
-            });
-        });
+            }
+        }
         return leftBar;
     }
 
