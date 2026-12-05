@@ -28,11 +28,10 @@ if [ ! -L target ]; then
   ln -sfn "$TARGET_DIR" target
 fi
 
-# !dmg：屏蔽 pom 里默认激活的 jpackage DMG，只出 jar + lib
 if [ "${SKIP_MAVEN:-0}" != "1" ]; then
   # 依赖插件不清理旧版本，先移除残留 jar，避免混入多版本 JavaFX
   rm -rf target/lib
-  JAVA_HOME="$JDK17" mvn -q package -DskipTests -P '!dmg'
+  JAVA_HOME="$JDK17" mvn -q package -DskipTests
 fi
 JAR="$(ls target/back-tool-*.jar 2>/dev/null | grep -v '/original-' | head -1)"
 if [ ! -f "$JAR" ]; then

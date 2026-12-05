@@ -176,7 +176,9 @@
         <profile>
             <id>dmg</id>
             <activation>
-                <activeByDefault>true</activeByDefault>
+                <!-- DMG off by default; only the .app is built.
+                     Re-enable on demand with: mvn package -Pdmg -->
+                <activeByDefault>false</activeByDefault>
             </activation>
             <build>
                 <plugins>
